@@ -1,12 +1,50 @@
-<main class="page">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Bella Vista</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
-<h1>Contact Us</h1>
+    <nav>
+        <div class="logo">
+            <h1>Bella Vista</h1>
+        </div>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="offers.html">Special Offers</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
 
-<form>
-  <input type="text" placeholder="Name" required>
-  <input type="email" placeholder="Email" required>
-  <textarea placeholder="Message"></textarea>
-  <button class="btn">Send</button>
-</form>
+    <div class="contact-container">
+        <h2>Contact Us</h2>
+        <form id="contactForm">
+            <input type="text" id="name" placeholder="Your Name" required>
+            <input type="email" id="email" placeholder="Your Email" required>
+            <input type="tel" id="phone" placeholder="Phone Number">
+            <select id="subject">
+                <option value="">Select Subject</option>
+                <option value="Reservation">Reservation</option>
+                <option value="Feedback">Feedback</option>
+                <option value="Inquiry">General Inquiry</option>
+            </select>
+            <textarea id="message" placeholder="Your Message" rows="6" required></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+    </div>
 
-</main>
+    <script>
+        document.getElementById("contactForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+            alert("Thank you! Your message has been sent. (This is a demo)");
+            this.reset();
+        });
+    </script>
+
+</body>
+</html>
