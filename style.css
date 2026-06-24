@@ -1,0 +1,22 @@
+/* Home page cards */
+.card img{
+    height:250px;
+    object-fit:cover;
+}
+
+/* About page */
+.about img{
+    height:450px;
+    object-fit:cover;
+}
+
+/* Gallery page */
+.nav img{
+    height:280px;
+    object-fit:cover;
+}
+
+.logo{
+    width:100px;
+    height:100px;
+}
