@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Login to your Vesta Bella account to manage bookings, track loyalty points, and access premium member offers.">
+    <title>Customer Login | Vesta Bella Restaurant</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/logo.png">
+    <!-- CSS Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <header>
+        <nav>
+            <div class="logo-container">
+                <img src="assets/logo.png" alt="Vesta Bella Logo" class="logo-img">
+                <span class="logo-text">Vesta Bella</span>
+            </div>
+            
+            <!-- Mobile Menu Toggle Button -->
+            <button class="menu-toggle" aria-label="Toggle Navigation Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="reservation.html">Reservation</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="login.html" class="active">Login</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Content Area -->
+    <main>
+
+        <!-- Login Section -->
+        <section class="login-section">
+            <div class="login-container">
+                <div class="login-header">
+                    <h2>Member Login</h2>
+                    <p style="color: var(--text-muted); font-size: 0.95rem;">Access your account and loyalty rewards</p>
+                </div>
+
+                <!-- Login Form -->
+                <form id="loginForm" novalidate>
+                    <!-- Username or Email -->
+                    <div class="form-group">
+                        <label for="loginIdentity">Username or Email *</label>
+                        <input type="text" id="loginIdentity" placeholder="Enter username or email address">
+                        <span class="error-msg"></span>
+                    </div>
+
+                    <!-- Password -->
+                    <div class="form-group">
+                        <label for="loginPassword">Password *</label>
+                        <input type="password" id="loginPassword" placeholder="Enter your password">
+                        <span class="error-msg"></span>
+                    </div>
+
+                    <!-- Options (Remember Me and Forgot Password) -->
+                    <div class="login-options">
+                        <div class="form-checkbox" style="display: flex; align-items: center; gap: 8px;">
+                            <input type="checkbox" id="loginRemember" style="width: 16px; height: 16px; cursor: pointer;">
+                            <label for="loginRemember" style="cursor: pointer; font-weight: 500; margin: 0;">Remember Me</label>
+                        </div>
+                        <a href="#" id="forgotPasswordLink">Forgot Password?</a>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="btn" style="width: 100%; margin-top: 10px;">Log In</button>
+                </form>
+
+                <!-- Footer Switch Link -->
+                <div class="login-footer">
+                    <p style="color: var(--text-muted); margin-bottom: 0;">
+                        Don't have an account? <a href="reservation.html?tab=register">Register Here</a>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer Section -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Vesta Bella</h3>
+                <p>Authentic culinary creations crafted with love, heritage, and fresh ingredients. Join us for a delightful meal today.</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="menu.html">Menu</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="reservation.html">Reservation</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Hours of Operation</h3>
+                <p><strong>Monday - Friday:</strong> <time datetime="11:30">11:30 AM</time> - <time datetime="22:30">10:30 PM</time></p>
+                <p><strong>Saturday - Sunday:</strong> <time datetime="10:00">10:00 AM</time> - <time datetime="23:30">11:30 PM</time></p>
+                <p><strong>Phone:</strong> +91 98765 43210</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; <span id="copyright-year">2026</span> Vesta Bella Restaurant. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-to-top" aria-label="Scroll back to top">↑</button>
+
+    <!-- Script imports -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="js/script.js"></script>
+    <!-- Interactive validation script -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const form = document.getElementById("loginForm");
+            const identityInput = document.getElementById("loginIdentity");
+            const passwordInput = document.getElementById("loginPassword");
+            const forgotLink = document.getElementById("forgotPasswordLink");
+
+            // Simple validation helper
+            function showError(elem, text) {
+                let err = elem.parentElement.querySelector(".error-msg");
+                err.textContent = text;
+                err.style.display = "block";
+                elem.style.borderColor = "var(--error-color)";
+            }
+
+            function hideError(elem) {
+                let err = elem.parentElement.querySelector(".error-msg");
+                err.style.display = "none";
+                elem.style.borderColor = "#dfd8d0";
+            }
+
+            // Real-time blur validation
+            identityInput.addEventListener("blur", () => {
+                if (identityInput.value.trim() === "") {
+                    showError(identityInput, "Username or Email is required.");
+                } else {
+                    hideError(identityInput);
+                }
+            });
+
+            passwordInput.addEventListener("blur", () => {
+                if (passwordInput.value.trim() === "") {
+                    showError(passwordInput, "Password is required.");
+                } else {
+                    hideError(passwordInput);
+                }
+            });
+
+            // Form Submit validation
+            form.addEventListener("submit", (e) => {
+                e.preventDefault();
+                let isValid = true;
+
+                if (identityInput.value.trim() === "") {
+                    showError(identityInput, "Username or Email is required.");
+                    isValid = false;
+                } else {
+                    hideError(identityInput);
+                }
+
+                if (passwordInput.value.trim() === "") {
+                    showError(passwordInput, "Password is required.");
+                    isValid = false;
+                } else {
+                    hideError(passwordInput);
+                }
+
+                if (isValid) {
+                    sessionStorage.setItem("isLoggedIn", "true");
+                    alert(`Welcome back! Logged in successfully as: ${identityInput.value}`);
+                    window.location.href = "dashboard.html";
+                }
+            });
+
+            // Forgot password interaction
+            forgotLink.addEventListener("click", (e) => {
+                e.preventDefault();
+                const identity = identityInput.value.trim();
+                if (identity === "") {
+                    showError(identityInput, "Please enter your username or email first to reset password.");
+                } else {
+                    hideError(identityInput);
+                    alert(`Password reset link has been sent to the email associated with: ${identity}`);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

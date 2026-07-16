@@ -1,0 +1,175 @@
+/* ==========================================================================
+   RESPONSIVE MEDIA QUERIES (Vesta Bella Restaurant)
+   ========================================================================== */
+
+/* Tablet Breakpoint (max-width: 1024px) */
+@media (max-width: 1024px) {
+    /* Layout adjustments */
+    section {
+        padding: 50px 20px;
+    }
+
+    .about-grid,
+    .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .chef-showcase {
+        max-width: 500px;
+        margin: 0 auto;
+    }
+
+    /* Slider scaling */
+    .slider-container {
+        height: 50vh;
+        min-height: 380px;
+    }
+
+    .slide-content h1 {
+        font-size: 2.8rem;
+    }
+
+    .slide-content p {
+        font-size: 1.25rem;
+    }
+
+}
+
+/* Mobile Breakpoint (max-width: 768px) */
+@media (max-width: 768px) {
+    /* Header & Navigation Burger Menu */
+    .menu-toggle {
+        display: flex;
+    }
+
+    nav ul {
+        position: fixed;
+        top: 75px; /* height of header */
+        right: -100%;
+        width: 250px;
+        height: calc(100vh - 75px);
+        background-color: var(--primary-color);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 40px 30px;
+        gap: 20px;
+        transition: right 0.4s cubic-bezier(0.1, 0.9, 0.2, 1);
+        box-shadow: -5px 5px 15px rgba(0, 0, 0, 0.15);
+        z-index: 999;
+    }
+
+    nav ul.active {
+        right: 0;
+    }
+
+    nav ul li {
+        width: 100%;
+    }
+
+    nav ul li a {
+        display: block;
+        padding: 10px 0;
+        font-size: 1.1rem;
+        width: 100%;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    nav ul li a::after {
+        display: none; /* Hide hover underline animation on mobile */
+    }
+
+    /* Burger Menu Animations */
+    .menu-toggle.active span:nth-child(1) {
+        transform: translateY(9px) rotate(45deg);
+    }
+
+    .menu-toggle.active span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .menu-toggle.active span:nth-child(3) {
+        transform: translateY(-9px) rotate(-45deg);
+    }
+
+    /* Typography scale */
+    .slide-content h1 {
+        font-size: 2.2rem;
+        margin-bottom: 15px;
+    }
+
+    .slide-content p {
+        font-size: 1.1rem;
+        margin-bottom: 20px;
+    }
+
+    .slider-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 1.2rem;
+    }
+
+    .section-title h2 {
+        font-size: 2rem;
+    }
+
+    /* Forms responsive */
+    .form-panel {
+        padding: 25px 15px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .form-full {
+        grid-column: span 1;
+    }
+
+    /* Footer responsive */
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        text-align: center;
+    }
+
+    .footer-section h3::after {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+}
+
+/* Extra Small Devices Breakpoint (max-width: 480px) */
+@media (max-width: 480px) {
+    .logo-text {
+        font-size: 1.4rem;
+    }
+
+    .logo-img {
+        height: 35px;
+    }
+
+    .slide-content h1 {
+        font-size: 1.8rem;
+    }
+
+    .btn {
+        width: 100%;
+        padding: 12px 20px;
+    }
+
+    .slider-btn {
+        display: none; /* Hide slider buttons on tiny screens to avoid overlap */
+    }
+
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .sortable-list li {
+        padding: 10px 12px;
+        font-size: 0.9rem;
+    }
+}

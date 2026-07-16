@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore Vesta Bella's delicious menu. Hand-crafted pizzas, premium steaks, fresh grilled salmon, combos, and exquisite desserts.">
+    <title>Menu | Vesta Bella Restaurant</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/logo.png">
+    <!-- CSS Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <!-- jQuery UI Styles -->
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+    <style>
+        /* Menu filter buttons styling */
+        .menu-filters {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .menu-filter-btn {
+            background-color: var(--card-bg);
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+            padding: 10px 22px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .menu-filter-btn:hover,
+        .menu-filter-btn.active {
+            background-color: var(--primary-color);
+            color: var(--text-white);
+        }
+
+        .planner-container {
+            max-width: 700px;
+            margin: 50px auto 20px;
+            padding: 30px;
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-md);
+            border-top: 4px solid var(--accent-color);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <header>
+        <nav>
+            <div class="logo-container">
+                <img src="assets/logo.png" alt="Vesta Bella Logo" class="logo-img">
+                <span class="logo-text">Vesta Bella</span>
+            </div>
+            
+            <!-- Mobile Menu Toggle Button -->
+            <button class="menu-toggle" aria-label="Toggle Navigation Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html" class="active">Menu</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="reservation.html">Reservation</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="login.html">Login</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Content Area -->
+    <main>
+
+        <!-- Menu Showcase Section -->
+        <section class="menu-section">
+            <div class="section-title">
+                <h2>Our Culinary Menu</h2>
+            </div>
+
+            <!-- Dynamic Category Filter Buttons -->
+            <div class="menu-filters">
+                <button class="menu-filter-btn active" data-category="all">Show All</button>
+                <button class="menu-filter-btn" data-category="mains">Mains</button>
+                <button class="menu-filter-btn" data-category="pizzas">Pizzas</button>
+                <button class="menu-filter-btn" data-category="desserts">Desserts</button>
+                <button class="menu-filter-btn" data-category="combos">Combos</button>
+            </div>
+
+            <!-- Cards Grid (Populated dynamically via Fetch from menu.json) -->
+            <div class="cards-grid" id="menuGrid">
+                <!-- Fallback Loading Content -->
+                <div class="form-full" style="text-align: center; padding: 40px;">
+                    <p>Loading chef's specialties...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Course Planner Sortable List (jQuery UI Sortable) -->
+        <section class="planner-section" style="background-color: #fbf5ee; max-width: 100%;">
+            <div style="max-width: var(--max-width); margin: 0 auto; padding: 0 20px;">
+                <div class="planner-container">
+                    <h3 style="text-align: center; margin-bottom: 10px;">Plan Your Perfect Course Order</h3>
+                    <p style="text-align: center; font-size: 0.95rem; margin-bottom: 25px;">
+                        Interactive Dining Experience: Drag and drop the dishes below to sort them in your preferred dining sequence.
+                    </p>
+                    
+                    <!-- jQuery UI Sortable List -->
+                    <ul class="sortable-list" id="courseSortable">
+                        <li class="ui-state-default">Starters &amp; Appetizers (e.g. Garlic Bread, Bruschetta)</li>
+                        <li class="ui-state-default">Pizzas &amp; Breads (e.g. Margherita)</li>
+                        <li class="ui-state-default">Main Courses (e.g. Grilled Salmon, Ribeye Steak)</li>
+                        <li class="ui-state-default">Beverages &amp; Fine Wines</li>
+                        <li class="ui-state-default">Desserts (e.g. Molten Chocolate Lava Cake)</li>
+                    </ul>
+                    
+                    <div style="text-align: center; margin-top: 25px;">
+                        <button class="btn" id="saveOrderBtn">Confirm Course Plan</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer Section -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Vesta Bella</h3>
+                <p>Authentic culinary creations crafted with love, heritage, and fresh ingredients. Join us for a delightful meal today.</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="menu.html">Menu</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="reservation.html">Reservation</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Hours of Operation</h3>
+                <p><strong>Monday - Friday:</strong> <time datetime="11:30">11:30 AM</time> - <time datetime="22:30">10:30 PM</time></p>
+                <p><strong>Saturday - Sunday:</strong> <time datetime="10:00">10:00 AM</time> - <time datetime="23:30">11:30 PM</time></p>
+                <p><strong>Phone:</strong> +91 98765 43210</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; <span id="copyright-year">2026</span> Vesta Bella Restaurant. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-to-top" aria-label="Scroll back to top">↑</button>
+
+    <!-- Script imports -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+    <!-- Custom scripts -->
+    <script src="js/script.js"></script>
+    <script src="js/ajax.js"></script>
+    <script>
+        // Wire up jQuery UI Sortable
+        $(function() {
+            $("#courseSortable").sortable({
+                placeholder: "ui-state-highlight",
+                axis: "y"
+            });
+            $("#courseSortable").disableSelection();
+
+            $("#saveOrderBtn").on("click", function() {
+                let sequence = [];
+                $("#courseSortable li").each(function(index) {
+                    sequence.push((index + 1) + ". " + $(this).text().trim());
+                });
+                alert("Course preference saved successfully!\nYour Sequence:\n" + sequence.join("\n"));
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Reserve a table at Vesta Bella. Register for our exclusive loyalty program, book dining slots, select seating preferences, and confirm with a signature.">
+    <title>Reservation &amp; Registration | Vesta Bella Restaurant</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/logo.png">
+    <!-- CSS Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <!-- jQuery UI Styles -->
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <header>
+        <nav>
+            <div class="logo-container">
+                <img src="assets/logo.png" alt="Vesta Bella Logo" class="logo-img">
+                <span class="logo-text">Vesta Bella</span>
+            </div>
+            
+            <!-- Mobile Menu Toggle Button -->
+            <button class="menu-toggle" aria-label="Toggle Navigation Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="reservation.html" class="active">Reservation</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="login.html">Login</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Content Area -->
+    <main>
+
+        <section class="reservation-section">
+            <div class="section-title">
+                <h2>Bookings &amp; Accounts</h2>
+            </div>
+            <p style="text-align: center; max-width: 700px; margin: -20px auto 40px; color: var(--text-muted);">
+                Reserve your table instantly below, or join the Vesta Bella Loyalty Club to earn reward points, receive exclusive menu updates, and manage bookings.
+            </p>
+
+            <div class="reservation-container">
+                <!-- Tabs to switch between forms -->
+                <div class="form-tabs">
+                    <button class="form-tab-btn active" data-tab="tabReservation" aria-controls="tabReservation">Book A Table</button>
+                    <button class="form-tab-btn" data-tab="tabRegistration" aria-controls="tabRegistration">Join Loyalty Club</button>
+                </div>
+
+                <!-- Panel 1: Reservation Form -->
+                <div class="form-panel active" id="tabReservation" role="tabpanel">
+                    <form id="reservationForm" novalidate>
+                        <div class="form-grid">
+                            <!-- Name -->
+                            <div class="form-group">
+                                <label for="resName">Your Full Name *</label>
+                                <input type="text" id="resName" name="name" placeholder="E.g., Rahul Sharma">
+                                <span class="error-msg"></span>
+                            </div>
+
+                            <!-- Email -->
+                            <div class="form-group">
+                                <label for="resEmail">Email Address *</label>
+                                <input type="email" id="resEmail" name="email" placeholder="E.g., rahul@example.com">
+                                <span class="error-msg"></span>
+                            </div>
+
+                            <!-- Phone -->
+                            <div class="form-group">
+                                <label for="resPhone">Phone Number *</label>
+                                <input type="tel" id="resPhone" name="phone" placeholder="10-digit number (e.g., 9876543210)">
+                                <span class="error-msg"></span>
+                            </div>
+
+                            <!-- Date (jQuery UI Datepicker) -->
+                            <div class="form-group">
+                                <label for="resDate">Reservation Date *</label>
+                                <input type="text" id="resDate" name="date" placeholder="Select Date" readonly>
+                                <span class="error-msg"></span>
+                            </div>
+
+                            <!-- Time Selection -->
+                            <div class="form-group">
+                                <label for="resTime">Dining Time Slot *</label>
+                                <select id="resTime" name="time">
+                                    <option value="">-- Choose Slot --</option>
+                                    <option value="12:00">12:00 PM (Lunch)</option>
+                                    <option value="13:00">01:00 PM (Lunch)</option>
+                                    <option value="14:00">02:00 PM (Lunch)</option>
+                                    <option value="18:30">06:30 PM (Dinner)</option>
+                                    <option value="19:30">07:30 PM (Dinner)</option>
+                                    <option value="20:30">08:30 PM (Dinner)</option>
+                                    <option value="21:30">09:30 PM (Dinner)</option>
+                                </select>
+                                <span class="error-msg"></span>
+                            </div>
+
+                            <!-- Number of Guests -->
+                            <div class="form-group">
+                                <label for="resGuests">Number of Guests (Max 20) *</label>
+                                <input type="number" id="resGuests" name="guests" min="1" max="20" placeholder="Number of diners">
+                                <span class="error-msg"></span>
+                            </div>
+
+                            <!-- Occasion -->
+                            <div class="form-group form-full">
+                                <label for="resOccasion">Special Occasion</label>
+                                <select id="resOccasion" name="occasion">
+                                    <option value="None">Just dining</option>
+                                    <option value="Birthday">Birthday</option>
+                                    <option value="Anniversary">Anniversary</option>
+                                    <option value="Business">Business Dinner</option>
+                                    <option value="Date">Romantic Date</option>
+                                </select>
+                            </div>
+
+                            <!-- Sortable Table Preference Ranking (jQuery UI Sortable) -->
+                            <div class="form-group form-full priority-section">
+                                <h4>Table Seating Priorities</h4>
+                                <p style="font-size: 0.85rem; margin-bottom: 12px; color: var(--text-muted);">
+                                    Rank your seating preferences! Drag them into order of priority (highest priority at the top):
+                                </p>
+                                <ul class="sortable-list" id="seatingSortable">
+                                    <li class="ui-state-default">Window View (Overlooking city streets)</li>
+                                    <li class="ui-state-default">Quiet Corner (Secluded / Private alcove)</li>
+                                    <li class="ui-state-default">Outdoor Patio (Al Fresco open-air table)</li>
+                                    <li class="ui-state-default">Near Music Stage (Lively ambiance)</li>
+                                    <li class="ui-state-default">Chef's Table Counter (Close view of open kitchen)</li>
+                                </ul>
+                            </div>
+
+                            <!-- Special Notes -->
+                            <div class="form-group form-full">
+                                <label for="resMessage">Special Requests / Dietary Requirements</label>
+                                <textarea id="resMessage" name="message" rows="4" placeholder="Let us know about allergies, food preferences, or accessibility demands..."></textarea>
+                            </div>
+
+                            <!-- Digital Signature Canvas -->
+                            <div class="form-group form-full">
+                                <label>Draw Your Signature below to authorize booking *</label>
+                                <div class="canvas-wrapper">
+                                    <canvas id="signatureCanvas" width="500" height="120"></canvas>
+                                    <div class="canvas-controls">
+                                        <button id="clearSignature" class="canvas-btn clear">Clear</button>
+                                    </div>
+                                </div>
+                                <span class="error-msg" id="signatureCanvasError"></span>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <div class="form-group form-full" style="margin-top: 15px;">
+                                <button type="submit" class="btn">Confirm Booking Reservation</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Panel 2: Loyalty Registration Form -->
+                <div class="form-panel" id="tabRegistration" role="tabpanel">
+                    <form id="registrationForm" novalidate>
+                        <div class="form-grid">
+                            <!-- Full Name -->
+                            <div class="form-group">
+                                <label for="regFullName">Full Name *</label>
+                                <input type="text" id="regFullName" name="fullName" placeholder="E.g., Rahul Sharma">
+                                <span class="error-msg"></span>
+                            </div>
+
+                            <!-- Username -->
+                            <div class="form-group">
+                                <label for="regUsername">Username * (Min 5 chars)</label>
+                                <input type="text" id="regUsername" name="username" placeholder="E.g., rahulsharma99">
+                                <span class="error-msg"></span>
+                            </div>
+
+                            <!-- Email -->
+                            <div class="form-group">
+                                <label for="regEmail">Email Address *</label>
+                                <input type="email" id="regEmail" name="email" placeholder="E.g., rahul@example.com">
+                                <span class="error-msg"></span>
+                            </div>
+
+                            <!-- Phone -->
+                            <div class="form-group">
+                                <label for="regPhone">Phone Number *</label>
+                                <input type="tel" id="regPhone" name="phone" placeholder="10-digit mobile number">
+                                <span class="error-msg"></span>
+                            </div>
+
+                            <!-- Password -->
+                            <div class="form-group">
+                                <label for="regPassword">Password * (Min 8 chars, strong)</label>
+                                <input type="password" id="regPassword" name="password" placeholder="Combination of letters, numbers, symbols">
+                                <span class="error-msg"></span>
+                            </div>
+
+                            <!-- Confirm Password -->
+                            <div class="form-group">
+                                <label for="regConfirmPassword">Confirm Password *</label>
+                                <input type="password" id="regConfirmPassword" name="confirmPassword" placeholder="Re-type password">
+                                <span class="error-msg"></span>
+                            </div>
+
+                            <!-- Gender -->
+                            <div class="form-group">
+                                <label for="regGender">Gender *</label>
+                                <select id="regGender" name="gender">
+                                    <option value="">-- Select Gender --</option>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                    <option value="Non-Binary">Non-Binary</option>
+                                    <option value="PreferNotToSay">Prefer not to say</option>
+                                </select>
+                                <span class="error-msg"></span>
+                            </div>
+
+                            <!-- Date of Birth -->
+                            <div class="form-group">
+                                <label for="regDOB">Date of Birth *</label>
+                                <input type="date" id="regDOB" name="dob">
+                                <span class="error-msg"></span>
+                            </div>
+
+                            <!-- Country -->
+                            <div class="form-group form-full">
+                                <label for="regCountry">Country of Residence *</label>
+                                <select id="regCountry" name="country">
+                                    <option value="">-- Choose Country --</option>
+                                    <option value="India">India</option>
+                                    <option value="USA">United States</option>
+                                    <option value="UK">United Kingdom</option>
+                                    <option value="Italy">Italy</option>
+                                    <option value="Canada">Canada</option>
+                                    <option value="Australia">Australia</option>
+                                </select>
+                                <span class="error-msg"></span>
+                            </div>
+
+                            <!-- Terms Checkbox -->
+                            <div class="form-group form-full form-checkbox">
+                                <input type="checkbox" id="regTerms" name="acceptTerms">
+                                <label for="regTerms">I accept the Vesta Bella Loyalty Membership terms and privacy agreement. *</label>
+                                <span class="error-msg"></span>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <div class="form-group form-full" style="margin-top: 15px;">
+                                <button type="submit" class="btn">Register Account</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer Section -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Vesta Bella</h3>
+                <p>Authentic culinary creations crafted with love, heritage, and fresh ingredients. Join us for a delightful meal today.</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="menu.html">Menu</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="reservation.html">Reservation</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Hours of Operation</h3>
+                <p><strong>Monday - Friday:</strong> <time datetime="11:30">11:30 AM</time> - <time datetime="22:30">10:30 PM</time></p>
+                <p><strong>Saturday - Sunday:</strong> <time datetime="10:00">10:00 AM</time> - <time datetime="23:30">11:30 PM</time></p>
+                <p><strong>Phone:</strong> +91 98765 43210</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; <span id="copyright-year">2026</span> Vesta Bella Restaurant. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-to-top" aria-label="Scroll back to top">↑</button>
+
+    <!-- Script imports -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+    <!-- Custom scripts -->
+    <script src="js/script.js"></script>
+    <script src="js/validation.js"></script>
+    <script>
+        // Initialize jQuery UI elements on reservation page
+        $(function() {
+            // Initialize Date Picker for Reservation date field (#resDate)
+            $("#resDate").datepicker({
+                dateFormat: "dd/mm/yy",
+                minDate: 0, // No past dates allowed
+                showAnim: "fadeIn"
+            });
+
+            // Initialize Sortable for seating priorities
+            $("#seatingSortable").sortable({
+                placeholder: "ui-state-highlight",
+                axis: "y"
+            });
+            $("#seatingSortable").disableSelection();
+
+            // Auto switch tab based on URL parameter
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('tab') === 'register') {
+                const regTabBtn = $('.form-tab-btn[data-tab="tabRegistration"]');
+                if (regTabBtn.length) {
+                    regTabBtn.click();
+                }
+            }
+        });
+    </script>
+</body>
+</html>

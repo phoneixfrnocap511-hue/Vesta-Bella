@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="View your Vesta Bella account details, active reservations, loyalty points balance, and redeem rewards.">
+    <title>Customer Loyalty Dashboard | Vesta Bella Restaurant</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/logo.png">
+    <!-- CSS Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <header>
+        <nav>
+            <div class="logo-container">
+                <img src="assets/logo.png" alt="Vesta Bella Logo" class="logo-img">
+                <span class="logo-text">Vesta Bella</span>
+            </div>
+            
+            <!-- Mobile Menu Toggle Button -->
+            <button class="menu-toggle" aria-label="Toggle Navigation Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="reservation.html">Reservation</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="dashboard.html" class="active">Dashboard</a></li>
+                <li><a href="login.html">Login</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Content Area -->
+    <main>
+
+        <!-- Dashboard Section -->
+        <section class="dashboard-section">
+            <div class="section-title">
+                <h2>Loyalty &amp; Booking Dashboard</h2>
+            </div>
+
+            <!-- Dashboard Grid -->
+            <div class="db-grid">
+                
+                <!-- Sidebar (Profile & Points) -->
+                <div class="db-sidebar">
+                    <!-- Profile Card -->
+                    <div class="db-card db-profile">
+                        <div class="db-avatar">RS</div>
+                        <h3>Rahul Sharma</h3>
+                        <p style="color: var(--accent-color); font-weight: 700; margin-bottom: 5px;">Gold Diner Member</p>
+                        <p style="font-size: 0.85rem; color: var(--text-muted);">Joined January 2026</p>
+                        
+                        <div class="db-points-badge">
+                            Points: <span id="userPoints">450</span> pts
+                        </div>
+                    </div>
+
+                    <!-- Loyalty Progress Card -->
+                    <div class="db-card db-profile accent">
+                        <h4>Next Reward Progress</h4>
+                        <p style="font-size: 0.9rem; margin-top: 10px; margin-bottom: 5px;">
+                            <strong style="color: var(--primary-color);">450</strong> / 600 points
+                        </p>
+                        <div class="progress-container">
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill" id="pointsProgressBar" style="width: 75%;"></div>
+                            </div>
+                        </div>
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 10px; margin-bottom: 0;">
+                            150 points away from a <strong>20% discount voucher</strong>!
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Main Area (Reservations & Rewards) -->
+                <div class="db-main">
+                    
+                    <!-- Upcoming Reservations Card -->
+                    <div class="db-card">
+                        <h3 style="margin-bottom: 10px;">Upcoming Table Bookings</h3>
+                        <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 15px;">
+                            Here are your active dining reservations. Please present your booking ID upon arrival.
+                        </p>
+                        
+                        <div class="db-table-wrapper" id="reservationTableContainer">
+                            <table class="db-table">
+                                <thead>
+                                    <tr>
+                                        <th>Booking ID</th>
+                                        <th>Date</th>
+                                        <th>Time</th>
+                                        <th>Guests</th>
+                                        <th>Priority seating</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr id="bookingRow1">
+                                        <td><strong>VB-8293</strong></td>
+                                        <td>Tomorrow</td>
+                                        <td><time datetime="19:30">07:30 PM</time></td>
+                                        <td>4 Diners</td>
+                                        <td>Window View</td>
+                                        <td><span class="status-badge confirmed">Confirmed</span></td>
+                                        <td>
+                                            <button class="btn btn-secondary cancel-booking-btn" style="padding: 5px 12px; font-size: 0.8rem; border-width: 1px;">Cancel</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <!-- Empty Reservations State (Hidden by default) -->
+                        <div id="noBookingsMsg" style="display: none; text-align: center; padding: 25px 0; color: var(--text-muted);">
+                            <p style="margin-bottom: 15px;">You have no active table reservations.</p>
+                            <a href="reservation.html" class="btn" style="padding: 8px 20px; font-size: 0.9rem;">Book a Table Now</a>
+                        </div>
+                    </div>
+
+                    <!-- Loyalty Rewards Store Card -->
+                    <div class="db-card accent">
+                        <h3 style="margin-bottom: 10px;">Redeem Loyalty Rewards</h3>
+                        <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 20px;">
+                            Exchange your points for mouth-watering dishes or exclusive discount vouchers.
+                        </p>
+                        
+                        <div class="db-rewards-grid">
+                            <!-- Reward 1 -->
+                            <div class="db-reward-card" id="rewardCard1">
+                                <h4>Free Mocktail</h4>
+                                <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 5px;">Choice of any beverage</p>
+                                <div class="db-reward-cost">150 pts</div>
+                                <button class="btn redeem-reward-btn" data-cost="150" data-name="Free Mocktail" style="padding: 8px 15px; font-size: 0.85rem; width: 100%;">Redeem</button>
+                            </div>
+
+                            <!-- Reward 2 -->
+                            <div class="db-reward-card" id="rewardCard2">
+                                <h4>Free Lava Cake</h4>
+                                <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 5px;">Mouth-watering dessert</p>
+                                <div class="db-reward-cost">300 pts</div>
+                                <button class="btn redeem-reward-btn" data-cost="300" data-name="Free Lava Cake" style="padding: 8px 15px; font-size: 0.85rem; width: 100%;">Redeem</button>
+                            </div>
+
+                            <!-- Reward 3 (Locked) -->
+                            <div class="db-reward-card locked" id="rewardCard3" style="opacity: 0.7; background: #faf8f5;">
+                                <h4>20% Off Bill</h4>
+                                <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 5px;">Discount voucher coupon</p>
+                                <div class="db-reward-cost" style="color: #888;">600 pts</div>
+                                <button class="btn redeem-reward-btn" id="btnReward3" data-cost="600" data-name="20% Off Bill" style="padding: 8px 15px; font-size: 0.85rem; width: 100%; background: #999; cursor: not-allowed;" disabled>Locked</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Order History Card -->
+                    <div class="db-card">
+                        <h3 style="margin-bottom: 10px;">Recent Dining History</h3>
+                        <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 15px;">
+                            Check out your recent course choices and billing totals at Vesta Bella.
+                        </p>
+                        
+                        <div class="db-table-wrapper">
+                            <table class="db-table">
+                                <thead>
+                                    <tr>
+                                        <th>Order ID</th>
+                                        <th>Date</th>
+                                        <th>Dishes Ordered</th>
+                                        <th>Dine-in Type</th>
+                                        <th>Total Paid</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>#VB-7382</strong></td>
+                                        <td>12 July 2026</td>
+                                        <td>Grilled Salmon, Premium Steak, Chocolate Lava Cake</td>
+                                        <td>Reservation Dine-in</td>
+                                        <td><strong>₹1,897</strong></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>#VB-6291</strong></td>
+                                        <td>28 June 2026</td>
+                                        <td>2x Margherita Pizza, 2x Mocktails</td>
+                                        <td>Walk-in Diner</td>
+                                        <td><strong>₹1,098</strong></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer Section -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Vesta Bella</h3>
+                <p>Authentic culinary creations crafted with love, heritage, and fresh ingredients. Join us for a delightful meal today.</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="menu.html">Menu</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="reservation.html">Reservation</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Hours of Operation</h3>
+                <p><strong>Monday - Friday:</strong> <time datetime="11:30">11:30 AM</time> - <time datetime="22:30">10:30 PM</time></p>
+                <p><strong>Saturday - Sunday:</strong> <time datetime="10:00">10:00 AM</time> - <time datetime="23:30">11:30 PM</time></p>
+                <p><strong>Phone:</strong> +91 98765 43210</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; <span id="copyright-year">2026</span> Vesta Bella Restaurant. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-to-top" aria-label="Scroll back to top">↑</button>
+
+    <!-- Script imports -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="js/script.js"></script>
+    <!-- Interactive Dashboard Script -->
+    <script>
+        $(document).ready(function() {
+            // Guard session check
+            if (sessionStorage.getItem("isLoggedIn") !== "true") {
+                alert("Access Denied: Please log in to view your dashboard.");
+                window.location.href = "login.html";
+                return;
+            }
+
+            let points = 450;
+            const pointsDisplay = $("#userPoints");
+            const progressBar = $("#pointsProgressBar");
+
+            // Cancel Booking Interaction
+            $(".cancel-booking-btn").on("click", function() {
+                if (confirm("Are you sure you want to cancel this booking?")) {
+                    $("#bookingRow1").fadeOut(400, function() {
+                        $("#reservationTableContainer").hide();
+                        $("#noBookingsMsg").fadeIn(300);
+                        alert("Reservation VB-8293 has been cancelled successfully.");
+                    });
+                }
+            });
+
+            // Redeem Reward Interaction
+            $(".redeem-reward-btn").on("click", function() {
+                const btn = $(this);
+                const cost = parseInt(btn.attr("data-cost"));
+                const rewardName = btn.attr("data-name");
+
+                if (points < cost) {
+                    alert("Insufficient points to redeem this reward.");
+                    return;
+                }
+
+                if (confirm(`Redeem ${rewardName} for ${cost} points?`)) {
+                    points -= cost;
+                    // Update displays
+                    pointsDisplay.text(points);
+                    
+                    // Update Progress Bar
+                    const percentage = Math.min((points / 600) * 100, 100);
+                    progressBar.css("width", percentage + "%");
+                    
+                    // Recalculate locked status
+                    checkRewardsLock();
+                    
+                    alert(`Congratulations! You have successfully redeemed: ${rewardName}.\nYour remaining balance is: ${points} points.\nAn email voucher has been sent to your registered email.`);
+                }
+            });
+
+            function checkRewardsLock() {
+                $(".redeem-reward-btn").each(function() {
+                    const btn = $(this);
+                    const cost = parseInt(btn.attr("data-cost"));
+                    const card = btn.closest(".db-reward-card");
+
+                    if (cost > points) {
+                        btn.attr("disabled", true).text("Locked").css({
+                            "background": "#999",
+                            "cursor": "not-allowed"
+                        });
+                        card.css("opacity", 0.7).addClass("locked");
+                    } else {
+                        btn.attr("disabled", false).text("Redeem").css({
+                            "background": "",
+                            "cursor": "pointer"
+                        });
+                        card.css("opacity", 1).removeClass("locked");
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

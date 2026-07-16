@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Discover Vesta Bella's story. Read about our mission, watch Chef Marco Rossi craft signature dishes, and read dining FAQs.">
+    <title>About Us | Vesta Bella Restaurant</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/logo.png">
+    <!-- CSS Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <header>
+        <nav>
+            <div class="logo-container">
+                <img src="assets/logo.png" alt="Vesta Bella Logo" class="logo-img">
+                <span class="logo-text">Vesta Bella</span>
+            </div>
+            
+            <!-- Mobile Menu Toggle Button -->
+            <button class="menu-toggle" aria-label="Toggle Navigation Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="reservation.html">Reservation</a></li>
+                <li><a href="about.html" class="active">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="login.html">Login</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Content Area -->
+    <main>
+
+        <!-- About Intro Section -->
+        <section class="about-section">
+            <div class="section-title">
+                <h2>Our Story &amp; Values</h2>
+            </div>
+
+            <div class="about-grid">
+                <!-- Our Narrative -->
+                <div class="about-text">
+                    <h3>A Culinary Journey Since 2010</h3>
+                    <p>
+                        Established over a decade ago, Vesta Bella emerged from a family's shared love for the rich, rustic culinary traditions of Italy. Our mission has always been simple: to treat our guests to authentic flavors prepared with local, seasonal ingredients, served in a warm, welcoming environment.
+                    </p>
+                    <p>
+                        Every dough we knead, sauce we simmer, and cut of meat we wood-fire is handled with artisanal precision. We believe that fine food brings people together, and our space is designed to foster laughter, storytelling, and unforgettable dining memories.
+                    </p>
+                    <blockquote>
+                        "Cooking is not just about recipes—it's about heritage, warmth, and the joy of sharing."
+                    </blockquote>
+                    <p>
+                        We invite you to sit back, raise a glass, and let us serve you a taste of Italy's finest.
+                    </p>
+                </div>
+
+                <!-- Chef Profile Aside Block -->
+                <!-- Semantic HTML5 Aside -->
+                <aside class="chef-showcase">
+                    <img src="images/couple.jpg" alt="Chef Marco Rossi at work" class="chef-img" style="object-position: top;">
+                    <h3>Chef Marco Rossi</h3>
+                    <p style="font-style: italic; font-weight: 600; color: var(--accent-color);">Head Chef &amp; Co-Founder</p>
+                    <p>
+                        With over 18 years of experience in Michelin-starred kitchens across Florence and Milan, Chef Marco brings authentic Tuscan techniques blended with modern culinary creativity to Vesta Bella.
+                    </p>
+                </aside>
+            </div>
+        </section>
+
+        <!-- Promo Video Section -->
+        <section class="video-section" style="background-color: #fbf5ee; max-width: 100%;">
+            <div style="max-width: var(--max-width); margin: 0 auto; padding: 0 20px; text-align: center;">
+                <div class="section-title">
+                    <h2>Go Inside Our Kitchen</h2>
+                </div>
+                <p style="max-width: 700px; margin: -20px auto 30px; color: var(--text-muted);">
+                    Watch Chef Rossi prepare our signature wood-fired Ribeye Steak and freshly hand-pulled pastas. Experience the passion that goes into every dish.
+                </p>
+                
+                <div class="media-box" style="background-color: transparent; box-shadow: none; padding: 0;">
+                    <!-- Semantic HTML5 Video with controls and styling -->
+                    <video class="promo-video" controls poster="images/restPhoto.jpg" preload="metadata">
+                        <source src="https://assets.mixkit.co/videos/preview/mixkit-chef-cutting-vegetables-in-a-professional-kitchen-40748-large.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQs Section (Semantic details & summary) -->
+        <section class="faq-section">
+            <div class="section-title">
+                <h2>Frequently Asked Questions</h2>
+            </div>
+            
+            <div class="faq-container">
+                <!-- FAQ 1 -->
+                <details class="faq-item">
+                    <summary>What are your operating hours?</summary>
+                    <p>
+                        We are open Monday through Friday from <time datetime="11:30">11:30 AM</time> to <time datetime="22:30">10:30 PM</time>. On Saturdays and Sundays, we serve a special brunch menu starting at <time datetime="10:00">10:00 AM</time> and close at <time datetime="23:30">11:30 PM</time>.
+                    </p>
+                </details>
+
+                <!-- FAQ 2 -->
+                <details class="faq-item">
+                    <summary>Do I need to make a reservation in advance?</summary>
+                    <p>
+                        While we do welcome walk-ins, we highly recommend making a reservation in advance, especially for dinner slots on weekends (Friday - Sunday). You can quickly book a table through our website's <a href="reservation.html" style="color: var(--primary-color); font-weight: 600; text-decoration: underline;">Reservation page</a>.
+                    </p>
+                </details>
+
+                <!-- FAQ 3 -->
+                <details class="faq-item">
+                    <summary>Do you offer gluten-free, vegan, or vegetarian options?</summary>
+                    <p>
+                        Yes! We offer a variety of vegetarian and vegan courses. Additionally, our kitchen can prepare gluten-free pasta and pizza crust substitutes upon request. Please specify any severe food allergies in the notes when booking a table.
+                    </p>
+                </details>
+
+                <!-- FAQ 4 -->
+                <details class="faq-item">
+                    <summary>Is there parking available near the restaurant?</summary>
+                    <p>
+                        Vesta Bella offers complimentary valet parking service for all dining guests. Additionally, there is public street parking and a secure parking garage located just one block east of the restaurant.
+                    </p>
+                </details>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer Section -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Vesta Bella</h3>
+                <p>Authentic culinary creations crafted with love, heritage, and fresh ingredients. Join us for a delightful meal today.</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="menu.html">Menu</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="reservation.html">Reservation</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Hours of Operation</h3>
+                <p><strong>Monday - Friday:</strong> <time datetime="11:30">11:30 AM</time> - <time datetime="22:30">10:30 PM</time></p>
+                <p><strong>Saturday - Sunday:</strong> <time datetime="10:00">10:00 AM</time> - <time datetime="23:30">11:30 PM</time></p>
+                <p><strong>Phone:</strong> +91 98765 43210</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; <span id="copyright-year">2026</span> Vesta Bella Restaurant. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-to-top" aria-label="Scroll back to top">↑</button>
+
+    <!-- Script imports -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Experience authentic dining at Vesta Bella. Enjoy fresh ingredients, exceptional flavors, and premium hospitality in a warm atmosphere.">
+    <title>Vesta Bella | Authentic Italian Dining Experience</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/logo.png">
+    <!-- CSS Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <header>
+        <nav>
+            <div class="logo-container">
+                <img src="assets/logo.png" alt="Vesta Bella Logo" class="logo-img">
+                <span class="logo-text">Vesta Bella</span>
+            </div>
+            
+            <!-- Mobile Menu Toggle Button -->
+            <button class="menu-toggle" aria-label="Toggle Navigation Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul>
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="reservation.html">Reservation</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="login.html">Login</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Content Area -->
+    <main>
+        
+        <!-- Hero Section with jQuery Slider -->
+        <section class="slider-container" style="max-width: 100%; padding: 0;">
+
+
+            <!-- Slide 1 -->
+            <div class="slide active" style="background-image: url('images/restPhoto.jpg');">
+                <div class="slide-overlay"></div>
+                <div class="slide-content">
+                    <h1>Authentic Dining Experience</h1>
+                    <p>Fresh ingredients. Exceptional flavors. Timeless memories.</p>
+                    <a href="reservation.html" class="btn">Reserve A Table</a>
+                </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="slide" style="background-image: url('images/steak.jpg');">
+                <div class="slide-overlay"></div>
+                <div class="slide-content">
+                    <h1>Chef's Premium Selection</h1>
+                    <p>Relish carefully curated cuts of wood-fired ribeye steak.</p>
+                    <a href="menu.html" class="btn">View Our Menu</a>
+                </div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="slide" style="background-image: url('images/salmon.jpg');">
+                <div class="slide-overlay"></div>
+                <div class="slide-content">
+                    <h1>Exquisite Coastal Flavors</h1>
+                    <p>Delicate grilled Atlantic salmon dressed in zesty butter sauce.</p>
+                    <a href="menu.html" class="btn">Explore Cuisine</a>
+                </div>
+            </div>
+
+            <!-- Slider Control Buttons -->
+            <button class="slider-btn prev" aria-label="Previous Slide">&lt;</button>
+            <button class="slider-btn next" aria-label="Next Slide">&gt;</button>
+        </section>
+
+        <!-- Welcome Highlight Section -->
+        <section class="welcome-highlight">
+            <div class="section-title">
+                <h2>Welcome to Vesta Bella</h2>
+            </div>
+            <div style="text-align: center; max-width: 800px; margin: 0 auto;">
+                <p style="font-size: 1.15rem; line-height: 1.8;">
+                    Nestled in the heart of the city, <strong style="color: var(--primary-color);">Vesta Bella</strong> delivers a culinary voyage reminiscent of traditional Italian kitchens. We combine heritage cooking techniques with contemporary presentation to bring you comfort on every plate.
+                </p>
+                <div style="margin-top: 30px; display: flex; justify-content: center; gap: 15px; flex-wrap: wrap;">
+                    <a href="about.html" class="btn btn-secondary">Our Story</a>
+                    <a href="reservation.html" class="btn">Book Now &amp; Get <mark class="discount">15% OFF</mark></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chef's Specials Featured Section -->
+        <section class="specials" style="background-color: #fbf5ee; max-width: 100%;">
+            <div style="max-width: var(--max-width); margin: 0 auto; padding: 0 20px;">
+                <div class="section-title">
+                    <h2>Chef's Featured Specials</h2>
+                </div>
+                
+                <div class="cards-grid">
+                    <!-- Special Item 1 -->
+                    <article class="restaurant-card">
+                        <div class="card-img-wrapper">
+                            <img src="images/salmon.jpg" alt="Grilled Salmon Dish">
+                            <span class="card-badge">Mains</span>
+                        </div>
+                        <div class="card-body">
+                            <h3>Grilled Salmon</h3>
+                            <p>Succulent fresh salmon fillet grilled to perfection, served with seasonal asparagus, roasted potatoes, and drizzled in lemon butter sauce.</p>
+                            <div class="card-footer">
+                                <span class="card-price">₹699</span>
+                                <a href="menu.html" class="btn btn-secondary" style="padding: 8px 15px; font-size: 0.9rem;">View Details</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Special Item 2 -->
+                    <article class="restaurant-card">
+                        <div class="card-img-wrapper">
+                            <img src="images/steak.jpg" alt="Premium Beef Steak">
+                            <span class="card-badge">Mains</span>
+                        </div>
+                        <div class="card-body">
+                            <h3>Premium Steak</h3>
+                            <p>Juicy 300g premium steak cooked to your preference, accompanied by rosemary-scented baby potatoes and rich red wine beef reduction jus.</p>
+                            <div class="card-footer">
+                                <span class="card-price">₹899</span>
+                                <a href="menu.html" class="btn btn-secondary" style="padding: 8px 15px; font-size: 0.9rem;">View Details</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Special Item 3 -->
+                    <article class="restaurant-card">
+                        <div class="card-img-wrapper">
+                            <img src="images/dessert.jpg" alt="Chocolate Lava Cake Dessert">
+                            <span class="card-badge">Desserts</span>
+                        </div>
+                        <div class="card-body">
+                            <h3>Lava Cake</h3>
+                            <p>Decadent chocolate cake with a velvety molten chocolate core, baked fresh and paired with a scoop of premium vanilla bean ice cream.</p>
+                            <div class="card-footer">
+                                <span class="card-price">₹299</span>
+                                <a href="menu.html" class="btn btn-secondary" style="padding: 8px 15px; font-size: 0.9rem;">View Details</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer Section -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Vesta Bella</h3>
+                <p>Authentic culinary creations crafted with love, heritage, and fresh ingredients. Join us for a delightful meal today.</p>
+                <div class="audio-player-wrapper">
+                    <span style="font-size: 0.85rem; font-weight: 600; color: var(--primary-color);">Ambient Music:</span>
+                    <!-- Semantic HTML5 Audio -->
+                    <audio id="bgMusic" controls style="height: 30px; width: 140px;" loop>
+                        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+                        Your browser does not support the audio element.
+                    </audio>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="menu.html">Menu</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="reservation.html">Reservation</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Hours of Operation</h3>
+                <p><strong>Monday - Friday:</strong> <time datetime="11:30">11:30 AM</time> - <time datetime="22:30">10:30 PM</time></p>
+                <p><strong>Saturday - Sunday:</strong> <time datetime="10:00">10:00 AM</time> - <time datetime="23:30">11:30 PM</time></p>
+                <p><strong>Phone:</strong> +91 98765 43210</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; <span id="copyright-year">2026</span> Vesta Bella Restaurant. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-to-top" aria-label="Scroll back to top">↑</button>
+
+    <!-- External Library Scripts -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- Custom Page Scripts -->
+    <script src="js/script.js"></script>
+    <script src="js/slider.js"></script>
+</body>
+</html>

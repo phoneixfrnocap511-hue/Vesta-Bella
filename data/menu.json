@@ -1,0 +1,52 @@
+{
+  "menu": [
+    {
+      "id": 1,
+      "name": "Grilled Salmon",
+      "price": "₹699",
+      "image": "images/salmon.jpg",
+      "category": "Mains",
+      "description": "Succulent salmon fillet grilled to perfection, served with asparagus, roasted potatoes, and lemon butter sauce."
+    },
+    {
+      "id": 2,
+      "name": "Premium Ribeye Steak",
+      "price": "₹899",
+      "image": "images/steak.jpg",
+      "category": "Mains",
+      "description": "Juicy 300g premium steak cooked to your liking, accompanied by rosemary baby potatoes and rich red wine jus."
+    },
+    {
+      "id": 3,
+      "name": "Chocolate Lava Cake",
+      "price": "₹299",
+      "image": "images/dessert.jpg",
+      "category": "Desserts",
+      "description": "Rich chocolate cake with a molten warm chocolate center, served with a scoop of premium vanilla bean ice cream."
+    },
+    {
+      "id": 4,
+      "name": "Margherita Pizza",
+      "price": "₹399",
+      "image": "images/lunch.jpg",
+      "category": "Pizzas",
+      "description": "Traditional Italian pizza topped with fresh tomato sauce, creamy mozzarella cheese, fresh basil leaves, and olive oil."
+    },
+    {
+      "id": 5,
+      "name": "Vesta Bella Family Feast",
+      "price": "₹2,499",
+      "image": "images/family.jpg",
+      "category": "Combos",
+      "description": "A grand platter including 1 full grilled chicken, a choice of 2 pastas, a large garden salad, and a bottle of wine or soft drinks."
+    },
+    {
+      "id": 6,
+      "name": "Couple Romance Special",
+      "price": "₹1,499",
+      "image": "images/couple.jpg",
+      "category": "Combos",
+      "description": "A curated three-course dinner for two, including starters, main courses, shared dessert, and two glasses of premium house wine."
+    }
+  ]
+}

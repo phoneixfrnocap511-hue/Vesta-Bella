@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Take a visual tour of Vesta Bella. View our elegant dining spaces, kitchen craft, special dining couples, family celebrations, and dishes.">
+    <title>Gallery | Vesta Bella Restaurant</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/logo.png">
+    <!-- CSS Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <header>
+        <nav>
+            <div class="logo-container">
+                <img src="assets/logo.png" alt="Vesta Bella Logo" class="logo-img">
+                <span class="logo-text">Vesta Bella</span>
+            </div>
+            
+            <!-- Mobile Menu Toggle Button -->
+            <button class="menu-toggle" aria-label="Toggle Navigation Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="gallery.html" class="active">Gallery</a></li>
+                <li><a href="reservation.html">Reservation</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="login.html">Login</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Content Area -->
+    <main>
+
+        <!-- Gallery Section -->
+        <section class="gallery-section">
+            <div class="section-title">
+                <h2>Our Restaurant Gallery</h2>
+            </div>
+            <p style="text-align: center; max-width: 700px; margin: -20px auto 40px; color: var(--text-muted);">
+                A collection of beautiful moments, culinary craft, and vibrant atmospheres captured at Vesta Bella. Click on any photo to expand it.
+            </p>
+
+            <!-- CSS Grid Gallery Layout -->
+            <div class="gallery-grid">
+                <!-- Gallery Item 1 -->
+                <div class="gallery-item" data-image="images/restPhoto.jpg" data-caption="Warm &amp; Elegant Main Dining Room">
+                    <!-- Semantic HTML5 Figure & Figcaption -->
+                    <figure style="height: 100%; width: 100%;">
+                        <img src="images/restPhoto.jpg" alt="Vesta Bella Main Dining Area">
+                        <div class="gallery-overlay">
+                            <h3>Elegant Space</h3>
+                            <p>Main Dining Room</p>
+                        </div>
+                    </figure>
+                </div>
+
+                <!-- Gallery Item 2 -->
+                <div class="gallery-item" data-image="images/couple.jpg" data-caption="Exquisite Romantic Dining Experience">
+                    <figure style="height: 100%; width: 100%;">
+                        <img src="images/couple.jpg" alt="Romantic Candlelight Dining Couple">
+                        <div class="gallery-overlay">
+                            <h3>Romantic Date</h3>
+                            <p>Couple Dining</p>
+                        </div>
+                    </figure>
+                </div>
+
+                <!-- Gallery Item 3 -->
+                <div class="gallery-item" data-image="images/family.jpg" data-caption="Cherished Celebrations &amp; Family Feasts">
+                    <figure style="height: 100%; width: 100%;">
+                        <img src="images/family.jpg" alt="Happy family sharing dinner platter">
+                        <div class="gallery-overlay">
+                            <h3>Family Platter</h3>
+                            <p>Celebrating Moments</p>
+                        </div>
+                    </figure>
+                </div>
+
+                <!-- Gallery Item 4 -->
+                <div class="gallery-item" data-image="images/lunch.jpg" data-caption="Quick, Nutritious &amp; Delicious Lunch Deals">
+                    <figure style="height: 100%; width: 100%;">
+                        <img src="images/lunch.jpg" alt="Fresh vegetable pizza and drinks">
+                        <div class="gallery-overlay">
+                            <h3>Midday Meals</h3>
+                            <p>Weekday Lunch Deals</p>
+                        </div>
+                    </figure>
+                </div>
+
+                <!-- Gallery Item 5 -->
+                <div class="gallery-item" data-image="images/salmon.jpg" data-caption="Savory Wood-Grilled Atlantic Salmon fillet">
+                    <figure style="height: 100%; width: 100%;">
+                        <img src="images/salmon.jpg" alt="Grilled Salmon garnished with herbs">
+                        <div class="gallery-overlay">
+                            <h3>Signature Seafood</h3>
+                            <p>Grilled Salmon</p>
+                        </div>
+                    </figure>
+                </div>
+
+                <!-- Gallery Item 6 -->
+                <div class="gallery-item" data-image="images/steak.jpg" data-caption="Seared Prime Beef Steak with Red Wine Sauce">
+                    <figure style="height: 100%; width: 100%;">
+                        <img src="images/steak.jpg" alt="Juicy cut of prime ribeye steak">
+                        <div class="gallery-overlay">
+                            <h3>Fine Grill cuts</h3>
+                            <p>Premium Ribeye Steak</p>
+                        </div>
+                    </figure>
+                </div>
+
+                <!-- Gallery Item 7 -->
+                <div class="gallery-item" data-image="images/dessert.jpg" data-caption="Molten Chocolate Cake topped with fresh berries">
+                    <figure style="height: 100%; width: 100%;">
+                        <img src="images/dessert.jpg" alt="Molten chocolate lava cake dessert">
+                        <div class="gallery-overlay">
+                            <h3>Sweet Endings</h3>
+                            <p>Molten Lava Cake</p>
+                        </div>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dynamic jQuery Lightbox Modal -->
+        <div class="lightbox-modal" id="galleryLightbox">
+            <span class="lightbox-close" id="lightboxClose">&times;</span>
+            <img class="lightbox-content" id="lightboxImage" src="" alt="Expanded View">
+            <div class="lightbox-caption" id="lightboxCaption"></div>
+        </div>
+
+    </main>
+
+    <!-- Footer Section -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Vesta Bella</h3>
+                <p>Authentic culinary creations crafted with love, heritage, and fresh ingredients. Join us for a delightful meal today.</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="menu.html">Menu</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="reservation.html">Reservation</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Hours of Operation</h3>
+                <p><strong>Monday - Friday:</strong> <time datetime="11:30">11:30 AM</time> - <time datetime="22:30">10:30 PM</time></p>
+                <p><strong>Saturday - Sunday:</strong> <time datetime="10:00">10:00 AM</time> - <time datetime="23:30">11:30 PM</time></p>
+                <p><strong>Phone:</strong> +91 98765 43210</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; <span id="copyright-year">2026</span> Vesta Bella Restaurant. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-to-top" aria-label="Scroll back to top">↑</button>
+
+    <!-- Script imports -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="js/script.js"></script>
+    <!-- Lightbox Controller Script -->
+    <script>
+        $(document).ready(function() {
+            const lightbox = $("#galleryLightbox");
+            const lightboxImg = $("#lightboxImage");
+            const lightboxCap = $("#lightboxCaption");
+
+            // Open Lightbox on Gallery item click
+            $(".gallery-item").on("click", function() {
+                const imgSrc = $(this).attr("data-image");
+                const imgCap = $(this).attr("data-caption");
+                
+                lightboxImg.attr("src", imgSrc);
+                lightboxCap.text(imgCap);
+                
+                lightbox.css("display", "flex").fadeIn(300);
+            });
+
+            // Close Lightbox
+            $("#lightboxClose, #galleryLightbox").on("click", function(e) {
+                // Close if clicked on background or close button (not the image itself)
+                if (e.target.id === "galleryLightbox" || e.target.id === "lightboxClose") {
+                    lightbox.fadeOut(200);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
